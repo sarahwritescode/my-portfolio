@@ -28,7 +28,9 @@ A personal portfolio website showcasing my frontend development skills, technolo
 my-portfolio/
 ├── public/
 │   ├── hero.png
-│   └── about.png
+│   ├── about.png
+│   ├── resume.pdf
+│   └── (project screenshots)
 ├── src/
 │   ├── app/
 │   │   ├── layout.tsx
@@ -41,6 +43,7 @@ my-portfolio/
 │       ├── skills.tsx
 │       ├── projects.tsx
 │       ├── contact.tsx
+│       ├── social-links.tsx
 │       └── footer.tsx
 ├── package.json
 └── README.md
@@ -61,7 +64,7 @@ Follow these steps to run the project locally.
 **1. Clone the repository**
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/sarahwritescode/my-portfolio.git
 ```
 
 **2. Navigate to the project directory**
@@ -106,9 +109,10 @@ My goal is to continue improving my frontend development skills, build practical
 ## 📬 Contact
 
 - **Name:** Sarah
-- **GitHub:** (https://github.com/sarahwritescode)
-- **LinkedIn:** (https://www.linkedin.com/in/sarah-khatun/)
-- **Email:** (sarahkhatun582@gmail.com)
+- **GitHub:** [github.com/sarahwritescode](https://github.com/sarahwritescode)
+- **LinkedIn:** [linkedin.com/in/sarah-khatun](https://www.linkedin.com/in/sarah-khatun/)
+- **Email:** [sarahkhatun582@gmail.com](mailto:sarahkhatun582@gmail.com)
+
 ## 📄 License
 
 This project is created for personal portfolio and learning purposes.
@@ -116,4 +120,3 @@ This project is created for personal portfolio and learning purposes.
 ---
 
 *Designed and developed with 💚 by Sarah.*
-r [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

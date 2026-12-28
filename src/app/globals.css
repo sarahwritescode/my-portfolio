@@ -1,28 +1,182 @@
-
 @import "tailwindcss";
 
+/* -------------------------------------------------------------------------- */
+/*  Design tokens                                                             */
+/* -------------------------------------------------------------------------- */
+
+@theme {
+  /* Warm cream surfaces */
+  --color-cream-50: #fdfbf6;
+  --color-cream-100: #f8f3e7;
+  --color-cream-200: #f0e8d7;
+  --color-cream-300: #e5d9c2;
+
+  /* Fresh lime / green accent */
+  --color-brand-50: #f3f8ea;
+  --color-brand-100: #e4f1cf;
+  --color-brand-200: #cbe4a5;
+  --color-brand-300: #aed474;
+  --color-brand-400: #8fc24a;
+  --color-brand-500: #6fa62e;
+  --color-brand-600: #578726;
+  --color-brand-700: #446a22;
+  --color-brand-800: #385521;
+  --color-brand-900: #30481f;
+  --color-brand-950: #18270d;
+
+  /* Warm charcoal ink */
+  --color-ink-400: #8f9485;
+  --color-ink-500: #707567;
+  --color-ink-600: #565b4e;
+  --color-ink-700: #3d4237;
+  --color-ink-800: #2b2f26;
+  --color-ink-900: #1c1f19;
+
+  /* Layout scale */
+  --container-page: 80rem;
+  --spacing-section: 5rem;
+  --spacing-section-lg: 7rem;
+
+  /* Fluid display type */
+  --text-display: clamp(2.5rem, 6vw, 4rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 700;
+
+  /* Fluid section heading type */
+  --text-heading: clamp(1.875rem, 4vw, 3rem);
+  --text-heading--line-height: 1.1;
+  --text-heading--letter-spacing: -0.02em;
+  --text-heading--font-weight: 700;
+}
+
+/* Semantic aliases consumed by components */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  --background: #fdfbf6; /* cream-50 */
+  --foreground: #1c1f19; /* ink-900 */
+  --surface: #ffffff;
+  --surface-muted: #f8f3e7; /* cream-100 */
+  --border: #e7dfce; /* cream-300 adjusted */
+  --accent: #578726; /* brand-600 */
+  --accent-strong: #446a22; /* brand-700 */
+  --accent-soft: #e4f1cf; /* brand-100 */
+  --accent-contrast: #ffffff;
 }
 
-* {
-  box-sizing: border-box;
+/* Expose semantic tokens as Tailwind utilities (bg-background, text-accent, ...) */
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-contrast: var(--accent-contrast);
 }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+/* -------------------------------------------------------------------------- */
+/*  Base styles                                                               */
+/* -------------------------------------------------------------------------- */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-200);
+    color: var(--color-brand-950);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
 }
 
-body {
-  margin: 0;
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* -------------------------------------------------------------------------- */
+/*  Shared layout & typography utilities                                      */
+/* -------------------------------------------------------------------------- */
+
+@utility container-page {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+
+  @media (width >= 64rem) {
+    padding-inline: 4rem;
+  }
 }
 
-::selection {
-  background: #d9f99d;
-  color: #1a2e05;
+@utility section-space {
+  padding-block: 5rem;
+
+  @media (width >= 64rem) {
+    padding-block: 7rem;
+  }
+}
+
+@utility eyebrow {
+  font-size: 0.75rem;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Motion preferences                                                        */
+/* -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

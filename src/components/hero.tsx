@@ -6,7 +6,10 @@ import Image from "next/image";
 
 export default function Hero() {
   return (
-    <section className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
+    <section
+      id="home"
+      className="mx-auto max-w-6xl scroll-mt-24 px-6 py-16 sm:py-24"
+    >
       <div className="grid items-center gap-10 md:grid-cols-2 md:gap-12">
         {/* Left side: Introduction */}
         <div>
