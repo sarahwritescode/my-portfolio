@@ -4,9 +4,9 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-gray-100">
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-6 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-gray-500">
+    <footer className="border-t border-cream-200">
+      <div className="container-page flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-sm text-ink-500">
          © 2026 Sarah. Built with care.
         </p>
 
@@ -16,7 +16,7 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub profile"
-            className="text-gray-500 transition hover:text-lime-700"
+            className="text-ink-500 transition hover:text-brand-700"
           >
            <FaGithub size={20} />
           </Link>
@@ -26,7 +26,7 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn profile"
-            className="text-gray-500 transition hover:text-lime-700"
+            className="text-ink-500 transition hover:text-brand-700"
           >
            <FaLinkedin size={20} />
           </Link>

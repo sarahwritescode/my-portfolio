@@ -30,7 +30,7 @@ export default function SocialLinks() {
   return (
     <aside
       aria-label="Social media links"
-      className="fixed left-0 top-[70%] z-50 hidden -translate-y-1/2 flex-col items-center gap-4 rounded-r-2xl border border-l-0 border-green-100 bg-white/90 px-3 py-5 shadow-lg backdrop-blur-md md:flex"
+      className="fixed left-0 top-[70%] z-50 hidden -translate-y-1/2 flex-col items-center gap-4 rounded-r-2xl border border-l-0 border-brand-100 bg-white/90 px-3 py-5 shadow-lg backdrop-blur-md md:flex"
     >
       {socialLinks.map((social) => {
         const Icon = social.icon;
@@ -43,14 +43,14 @@ export default function SocialLinks() {
             rel="noopener noreferrer"
             aria-label={`Visit my ${social.name} profile`}
             title={social.name}
-            className="flex h-10 w-10 items-center justify-center rounded-xl text-gray-600 transition-all duration-300 hover:scale-110 hover:bg-green-50 hover:text-green-700"
+            className="flex h-10 w-10 items-center justify-center rounded-xl text-ink-600 transition-all duration-300 hover:scale-110 hover:bg-brand-50 hover:text-brand-700"
           >
             <Icon size={21} />
           </a>
         );
       })}
 
-      <div className="mt-1 h-10 w-px bg-green-200" />
+      <div className="mt-1 h-10 w-px bg-brand-200" />
     </aside>
   );
 }

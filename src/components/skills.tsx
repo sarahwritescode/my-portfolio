@@ -81,19 +81,19 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="bg-[#FAFBF8] px-5 py-20 sm:px-8 lg:px-16"
+      className="bg-surface-muted section-space"
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="container-page">
         <div className="mb-14 text-center">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-green-700">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-brand-700">
             My Expertise
           </p>
 
-          <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl md:text-5xl">
-            Skills & <span className="text-green-700">Technologies</span>
+          <h2 className="text-3xl font-bold tracking-tight text-ink-900 sm:text-4xl md:text-5xl">
+            Skills & <span className="text-brand-700">Technologies</span>
           </h2>
 
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-gray-600 sm:text-base">
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-ink-600 sm:text-base">
             Technologies, tools, and practical skills I use to build
             modern, responsive, and user-friendly web applications.
           </p>
@@ -103,13 +103,13 @@ export default function Skills() {
           {skillGroups.map((group) => (
             <div
               key={group.title}
-              className="rounded-2xl border border-[#E3EBDD] bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-md sm:p-8"
+              className="rounded-2xl border border-border bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-md sm:p-8"
             >
-              <h3 className="text-xl font-bold text-gray-900">
+              <h3 className="text-xl font-bold text-ink-900">
                 {group.title}
               </h3>
 
-              <p className="mt-2 text-sm leading-6 text-gray-500">
+              <p className="mt-2 text-sm leading-6 text-ink-500">
                 {group.description}
               </p>
 
@@ -120,14 +120,14 @@ export default function Skills() {
                   return (
                     <div
                       key={skill.name}
-                      className="group flex min-h-24 flex-col items-center justify-center gap-3 rounded-xl border border-gray-100 bg-[#FAFBF8] p-3 text-center transition-all duration-300 hover:-translate-y-1 hover:border-green-200 hover:bg-green-50"
+                      className="group flex min-h-24 flex-col items-center justify-center gap-3 rounded-xl border border-cream-200 bg-background p-3 text-center transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:bg-brand-50"
                     >
                       <Icon
                         size={27}
-                        className="text-green-700 transition-transform duration-300 group-hover:scale-110"
+                        className="text-brand-700 transition-transform duration-300 group-hover:scale-110"
                       />
 
-                      <span className="text-xs font-medium text-gray-700 sm:text-sm">
+                      <span className="text-xs font-medium text-ink-700 sm:text-sm">
                         {skill.name}
                       </span>
                     </div>
